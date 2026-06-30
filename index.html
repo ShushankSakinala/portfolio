@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font-sans,'Inter',sans-serif);background:#0d0d0d;color:#e8e8e0;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,0.85);backdrop-filter:blur(12px);border-bottom:0.5px solid #2a2a2a;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{font-size:18px;font-weight:600;letter-spacing:-0.02em;color:#e8e8e0}
+  .nav-logo span{color:#5eead4}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-size:13px;color:#888;transition:color 0.2s}
+  .nav-links a:hover{color:#e8e8e0}
+  .nav-cta{font-size:13px;padding:6px 16px;border:0.5px solid #3a3a3a;border-radius:6px;color:#e8e8e0;transition:all 0.2s;cursor:pointer}
+  .nav-cta:hover{background:#1a1a1a;border-color:#5eead4;color:#5eead4}
+  
+  section{padding:5rem 2rem}
+  .container{max-width:900px;margin:0 auto}
+  
+  /* Hero */
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 4rem}
+  .hero-eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#5eead4;margin-bottom:1.5rem}
+  .hero-name{font-size:clamp(48px,8vw,88px);font-weight:700;line-height:1;letter-spacing:-0.04em;margin-bottom:1rem;color:#f0f0ec}
+  .hero-name .accent{color:#5eead4}
+  .hero-role{font-size:clamp(18px,3vw,26px);color:#666;font-weight:400;margin-bottom:2rem;letter-spacing:-0.01em}
+  .hero-desc{font-size:16px;color:#888;max-width:540px;line-height:1.8;margin-bottom:3rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{padding:12px 28px;background:#5eead4;color:#0d0d0d;border-radius:6px;font-size:14px;font-weight:600;transition:all 0.2s;cursor:pointer;border:none;letter-spacing:0.01em}
+  .btn-primary:hover{background:#7df2e0;transform:translateY(-1px)}
+  .btn-ghost{padding:12px 28px;border:0.5px solid #3a3a3a;border-radius:6px;font-size:14px;color:#888;transition:all 0.2s;cursor:pointer;background:transparent}
+  .btn-ghost:hover{border-color:#5eead4;color:#5eead4}
+  .hero-stats{display:flex;gap:3rem;margin-top:5rem;padding-top:2rem;border-top:0.5px solid #1e1e1e}
+  .stat-num{font-size:28px;font-weight:700;color:#f0f0ec;letter-spacing:-0.02em}
+  .stat-label{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:0.1em;margin-top:2px}
+
+  /* About */
+  .section-eyebrow{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#5eead4;margin-bottom:1rem}
+  .section-title{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-0.03em;color:#f0f0ec;margin-bottom:1.5rem;line-height:1.15}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .about-text p{font-size:15px;color:#888;line-height:1.85;margin-bottom:1rem}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+  .skill-tag{padding:8px 14px;background:#141414;border:0.5px solid #2a2a2a;border-radius:6px;font-size:12px;color:#aaa;letter-spacing:0.02em;transition:all 0.2s}
+  .skill-tag:hover{border-color:#5eead4;color:#5eead4}
+  .skills-label{font-size:11px;color:#444;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.75rem;grid-column:1/-1}
+
+  /* Experience */
+  .exp-list{display:flex;flex-direction:column;gap:0}
+  .exp-item{padding:2rem 0;border-bottom:0.5px solid #1e1e1e;display:grid;grid-template-columns:160px 1fr;gap:2rem;align-items:start}
+  .exp-date{font-size:12px;color:#444;padding-top:4px;letter-spacing:0.05em}
+  .exp-role{font-size:17px;font-weight:600;color:#f0f0ec;margin-bottom:4px;letter-spacing:-0.01em}
+  .exp-company{font-size:13px;color:#5eead4;margin-bottom:10px;font-weight:500}
+  .exp-desc{font-size:14px;color:#666;line-height:1.8}
+  .exp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .exp-tag{font-size:11px;padding:3px 10px;background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:4px;color:#666;letter-spacing:0.04em}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .project-card{background:#111;border:0.5px solid #222;border-radius:12px;padding:1.75rem;transition:all 0.2s;position:relative;overflow:hidden}
+  .project-card::before{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,rgba(94,234,212,0.04),transparent);opacity:0;transition:opacity 0.3s}
+  .project-card:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+  .project-card:hover::before{opacity:1}
+  .project-icon{width:36px;height:36px;border-radius:8px;background:#1a2a27;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:16px}
+  .project-title{font-size:16px;font-weight:600;color:#f0f0ec;margin-bottom:8px;letter-spacing:-0.01em}
+  .project-desc{font-size:13px;color:#666;line-height:1.75;margin-bottom:1.25rem}
+  .project-stack{display:flex;gap:6px;flex-wrap:wrap}
+  .project-stack span{font-size:11px;padding:3px 10px;background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:4px;color:#5eead4;letter-spacing:0.04em}
+
+  /* Certifications */
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+  .cert-card{background:#111;border:0.5px solid #1e1e1e;border-radius:10px;padding:1.25rem;transition:border-color 0.2s}
+  .cert-card:hover{border-color:#2a2a2a}
+  .cert-org{font-size:11px;color:#5eead4;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px;font-weight:600}
+  .cert-name{font-size:13px;color:#aaa;line-height:1.5}
+
+  /* Contact */
+  .contact-wrap{text-align:center;padding:6rem 2rem}
+  .contact-wrap .section-title{margin-bottom:1rem}
+  .contact-wrap p{font-size:16px;color:#555;max-width:480px;margin:0 auto 3rem;line-height:1.8}
+  .contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+  .contact-link{display:flex;align-items:center;gap:8px;padding:12px 24px;border:0.5px solid #2a2a2a;border-radius:8px;font-size:13px;color:#888;transition:all 0.2s;background:#111}
+  .contact-link:hover{border-color:#5eead4;color:#5eead4;background:#0f1e1c}
+  .contact-link svg{width:16px;height:16px;opacity:0.7}
+
+  /* Footer */
+  footer{border-top:0.5px solid #1a1a1a;padding:2rem;text-align:center;font-size:12px;color:#333;letter-spacing:0.05em}
+
+  /* Divider */
+  .section-divider{height:0.5px;background:#1e1e1e;margin:0 2rem}
+
+  @media(max-width:680px){
+    .about-grid,.exp-item,.projects-grid{grid-template-columns:1fr}
+    .exp-date{padding-bottom:0}
+    .hero-stats{gap:2rem;flex-wrap:wrap}
+    nav{padding:0 1rem}
+    section,.hero{padding:4rem 1.25rem}
+  }
+</style>
+
+<nav>
+  <div class="nav-logo">S<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire me</button>
+</nav>
+
+<div class="hero container" style="max-width:900px;margin:0 auto">
+  <div class="hero-eyebrow">Available for opportunities · Hyderabad, India</div>
+  <h1 class="hero-name">Shushank<br><span class="accent">Sakinala</span></h1>
+  <div class="hero-role">AI Developer &amp; Full-Stack Engineer</div>
+  <p class="hero-desc">CS student at Anurag University building AI pipelines, cross-platform mobile apps, and blockchain products. Passionate about solving real-world problems with clean code.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View projects</button>
+    <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Internships</div>
+    </div>
+    <div>
+      <div class="stat-num">7.75</div>
+      <div class="stat-label">CGPA</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div>
+      <div class="stat-num">'26</div>
+      <div class="stat-label">Graduating</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">About me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">Building things that actually work</h2>
+        <p>I'm a Computer Science student at Anurag University with a deep interest in AI/ML, mobile development, and blockchain. I've had the chance to build real products at two Hyderabad startups — from end-to-end AI pipelines to Flutter apps in production.</p>
+        <p>I care about clean architecture, user-facing impact, and shipping things that work outside of demos. When I'm not writing code, I'm learning how it could be written better.</p>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skills-label">Core skills</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">Java</div>
+          <div class="skill-tag">Solidity</div>
+          <div class="skill-tag">SQL</div>
+          <div class="skill-tag">Flutter</div>
+          <div class="skill-tag">Firebase</div>
+          <div class="skill-tag">Spring Boot</div>
+          <div class="skill-tag">REST APIs</div>
+          <div class="skill-tag">ML / NLP</div>
+          <div class="skill-tag">Computer Vision</div>
+          <div class="skill-tag">Web3.js</div>
+          <div class="skill-tag">Power BI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow">Experience</div>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">Jan 2026 – May 2026</div>
+        <div>
+          <div class="exp-role">AI Developer Intern</div>
+          <div class="exp-company">AiSPRY · Hyderabad</div>
+          <div class="exp-desc">Built and trained ML models on diverse datasets. Designed the CAD Extraction Project — an end-to-end AI pipeline using computer vision and NLP to extract structured data from CAD files. Worked across data preprocessing, feature engineering, model evaluation, and deployment.</div>
+          <div class="exp-tags">
+            <div class="exp-tag">Python</div>
+            <div class="exp-tag">Computer Vision</div>
+            <div class="exp-tag">NLP</div>
+            <div class="exp-tag">ML Pipelines</div>
+            <div class="exp-tag">Feature Engineering</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">May 2025 – Jun 2025</div>
+        <div>
+          <div class="exp-role">Flutter Developer Intern</div>
+          <div class="exp-company">VMax e-Solutions · Hyderabad</div>
+          <div class="exp-desc">Developed real-time mobile apps using Flutter and Firebase on the Citizen Buddy App — a civic-focused mobile product. Integrated RESTful APIs for dynamic data, improved app performance, and applied Git-based version control in an agile team.</div>
+          <div class="exp-tags">
+            <div class="exp-tag">Flutter</div>
+            <div class="exp-tag">Firebase</div>
+            <div class="exp-tag">REST APIs</div>
+            <div class="exp-tag">Git</div>
+            <div class="exp-tag">Agile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-eyebrow">Projects</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Things I've built</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">🏗️</div>
+        <div class="project-title">CAD Extraction Pipeline</div>
+        <div class="project-desc">End-to-end AI pipeline that uses computer vision and NLP to extract structured data from complex CAD files. Built during internship at AiSPRY.</div>
+        <div class="project-stack"><span>Python</span><span>Computer Vision</span><span>NLP</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📱</div>
+        <div class="project-title">MRDACE App</div>
+        <div class="project-desc">Cross-platform mobile app with real-time data sync, user authentication, and responsive UI across Android and iOS. Powered by a scalable REST API backend.</div>
+        <div class="project-stack"><span>Flutter</span><span>MongoDB Atlas</span><span>REST APIs</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">⛓️</div>
+        <div class="project-title">Ethereum Transaction App</div>
+        <div class="project-desc">Decentralized Web3 app for sending and tracking Ethereum transactions on-chain. Solidity smart contracts handle wallet connectivity and secure on-chain data.</div>
+        <div class="project-stack"><span>Solidity</span><span>Web3.js</span><span>Blockchain</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🏙️</div>
+        <div class="project-title">Citizen Buddy App</div>
+        <div class="project-desc">Civic-focused mobile application built during the VMax internship. Real UI components, API integration, and clean design for public-facing features.</div>
+        <div class="project-stack"><span>Flutter</span><span>Firebase</span><span>Dart</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Certifications</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Credentials</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-org">Wipro</div>
+        <div class="cert-name">Java Full Stack · Digital Skills Readiness</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Cisco</div>
+        <div class="cert-name">Cybersecurity · IT Essentials · Networking</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Infosys</div>
+        <div class="cert-name">Python · Java · C · Design Thinking</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Deloitte</div>
+        <div class="cert-name">Data Analytics · Cybersecurity · Tech Simulation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<div class="contact-wrap" id="contact">
+  <div class="section-eyebrow" style="text-align:center">Contact</div>
+  <h2 class="section-title">Let's build something</h2>
+  <p>Open to internships, full-time roles, and interesting projects. Drop a message or connect on any of the links below.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:shushankshushank5@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      shushankshushank5@gmail.com
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/shushank64" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      linkedin.com/in/shushank64
+    </a>
+    <a class="contact-link" href="https://github.com/ShushankSakinala" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      github.com/ShushankSakinala
+    </a>
+    <a class="contact-link" href="tel:+919014084733">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
+      +91 9014084733
+    </a>
+  </div>
+</div>
+
+<footer>© 2026 Shushank Sakinala · Hyderabad, India</footer>
